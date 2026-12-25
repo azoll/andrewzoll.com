@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Andrew Zoll · embedded AI engineer · TRM Labs</title>
+<meta name="description" content="Andrew Zoll's introduction for TRM's embedded AI engineering seats in Legal, Marketing and Product."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#000f4b;--navy2:#0a1c66;--teal:#2bd9d9;--ink:#30302f;--fog:#c9c9d6;--bone:#f7f5f4;--line:#dedbd8;--mute:#6a6866;--amber:#ffa84a;
+--sans:"Hanken Grotesk",Helvetica,Arial,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:400;color:var(--ink);background:#fff;line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.w{max-width:1376px;margin:0 auto;padding:0 32px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+h1,h2{font-weight:300;letter-spacing:-.025em;line-height:1.02}
+h2{font-size:clamp(36px,4.6vw,62px)}
+
+/* hero */
+.hero{background:var(--navy);color:var(--bone);position:relative;overflow:hidden;min-height:min(860px,100vh);display:flex;flex-direction:column}
+#rings{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:16px 32px 0}
+.pill{background:var(--fog);color:var(--ink);border-radius:8px;display:flex;align-items:center;gap:6px;padding:8px 12px;font-size:15px;font-weight:600}
+.pill a{text-decoration:none;padding:8px 10px;border-radius:6px}
+.pill a:hover{background:rgba(0,0,0,.08)}
+.pill .me{font-weight:600;padding-right:14px}
+.btn{display:inline-block;font:500 14px/1 var(--mono);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:15px 18px;border-radius:8px;border:1.5px solid transparent;background:#fff;color:var(--ink)}
+.btn.o{background:transparent;border-color:currentColor;color:inherit}
+.btn:hover{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.pill .btn{padding:10px 14px;font-size:12px;border-color:var(--ink);background:transparent}
+.heroIn{position:relative;z-index:2;margin-top:auto;margin-bottom:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:40px;align-items:center;width:100%;padding-top:60px;padding-bottom:60px}
+h1{font-size:clamp(42px,5.4vw,76px);max-width:11ch}
+.side{border-top:1px solid var(--bone);padding-top:12px}
+.side p{margin-bottom:22px;font-size:18px}
+.notice{background:var(--amber);color:#2b1a05;font-size:15px}
+.notice .w{padding-top:10px;padding-bottom:10px;display:flex;gap:12px;align-items:baseline}
+.notice b{font:500 11px/1 var(--mono);border:1px solid #2b1a05;border-radius:3px;padding:4px 6px;letter-spacing:.05em}
+
+/* desks */
+.desks{padding:96px 0 40px}
+.deskhead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.tab{text-align:left;border:0;border-radius:8px;background:var(--bone);padding:20px 22px 22px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:background .2s,color .2s}
+.tab strong{font-weight:300;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1.05}
+.tab:hover{background:#ebe8e5}
+.tab[aria-selected=true]{background:var(--navy);color:var(--bone)}
+.tab[aria-selected=true] .eyebrow{color:var(--teal)}
+.panel{background:var(--bone);border-radius:8px;padding:36px 36px 12px}
+.panel[hidden]{display:none}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:40px;margin-bottom:30px}
+.intro p{font-size:clamp(20px,1.9vw,26px);font-weight:300;line-height:1.32;letter-spacing:-.01em}
+.intro .meta{font-size:15px;color:var(--mute);font-weight:400;letter-spacing:0;line-height:1.5}
+.intro .meta a{color:var(--ink)}
+.row{border-top:1px solid #cfcbc7}
+.row>button{width:100%;background:none;border:0;text-align:left;display:grid;grid-template-columns:104px minmax(0,1fr) 28px;gap:20px;align-items:baseline;padding:20px 0}
+.row q{font-size:19px;line-height:1.36;quotes:"\201C" "\201D"}
+.mark{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.mark::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--navy)}
+.mark.some::before{background:linear-gradient(90deg,var(--navy) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.plus{font:400 24px/1 var(--mono);text-align:right;transition:transform .2s}
+.row button[aria-expanded=true] .plus{transform:rotate(45deg)}
+.ans{padding:0 48px 24px 124px;max-width:900px}
+.ans[hidden]{display:none}
+.ans p+p{margin-top:12px}
+
+/* triage */
+.triage{background:var(--navy);color:var(--bone);margin-top:88px;padding:96px 0}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:44px}
+.triage textarea{width:100%;min-height:128px;border-radius:8px;border:1px solid #5b69a8;background:var(--navy2);color:var(--bone);font:400 18px/1.45 var(--sans);padding:16px;resize:vertical}
+.triage label{display:block;margin-bottom:10px}
+.samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.samples button{background:transparent;border:1px solid #5b69a8;border-radius:8px;padding:9px 12px;font-size:14px;text-align:left}
+.samples button:hover{border-color:var(--teal);color:var(--teal)}
+.out{border-top:1px solid var(--bone);padding-top:16px;min-height:300px}
+.out h3{font-weight:300;font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 14px}
+.out ul{list-style:none;margin-top:18px}
+.out li{border-top:1px solid #34438a;padding:10px 0;display:grid;grid-template-columns:130px 1fr;gap:14px;font-size:15.5px}
+.out li span:first-child{font:400 12.5px/1.6 var(--mono);color:var(--teal)}
+.small{font-size:15px;color:#c3c9e6;margin-top:16px;max-width:62ch}
+
+/* gaps */
+.gaps{padding:96px 0}
+.gaplist{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.gaplist div{border-top:1px solid var(--ink);padding:16px 0 32px}
+.gaplist h3{font-weight:500;font-size:20px;margin-bottom:6px;letter-spacing:-.01em}
+.gaplist p{color:#4d4b49}
+.gaplist .hid{display:none}
+
+.end{background:var(--ink);color:var(--bone);padding:88px 0 40px}
+.end p{max-width:60ch;margin:22px 0 30px;font-size:19px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot{margin-top:72px;font-size:14px;color:#b5b2af}
+@media(max-width:860px){
+ .w{padding:0 20px}.bar{padding:12px 20px 0}.bar .pill:first-child a{display:none}
+ .heroIn,.deskhead,.intro,.tgrid,.gaplist{grid-template-columns:minmax(0,1fr);gap:26px}
+ .gaplist{gap:0}
+ .tabs{gap:6px}.tab{padding:14px 12px;min-height:96px}.tab strong{font-size:20px}.tab .eyebrow{font-size:10px}
+ .panel{padding:24px 18px 6px}
+ .row>button{grid-template-columns:minmax(0,1fr) 24px;gap:10px 12px}.row .mark{grid-column:1/-1}
+ .ans{padding:0 0 22px}.desks,.gaps,.triage{padding-top:64px;padding-bottom:64px}.desks{padding-bottom:20px}
+ .out li{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="rings" aria-hidden="true"></canvas>
+  <div class="bar">
+    <nav class="pill" aria-label="Page"><span class="me">Andrew Zoll</span><a href="#desks">The desks</a><a href="#triage">Try the triage</a><a href="#gaps">What I'm missing</a></nav>
+    <div class="pill"><a class="btn" href="https://www.linkedin.com/in/andrewzoll">Say hello</a></div>
+  </div>
+  <div class="w heroIn">
+    <h1>Seat me next to the busywork.</h1>
+    <div class="side">
+      <p>You're hiring AI engineers who sit inside a team, not behind a ticket queue. I have a similar job now, in marketing at Coder. Before that I built an internal agent platform for Coder's revenue team.</p>
+      <p>You have three of these seats open that I'd love. Pick a desk and I'll show you what I'd bring to it.</p>
+      <a class="btn" href="#desks">Pick a desk</a>
+    </div>
+  </div>
+</header>
+<div class="notice"><div class="w"><b>NOTICE</b><span>I'm not affiliated with TRM Labs. I made this page myself, as an introduction, in a style borrowed from your site.</span></div></div>
+
+<main>
+<section class="desks" id="desks"><div class="w">
+  <div class="deskhead"><h2>Three desks, one chair.</h2><p>The quoted lines come from your postings. Open one to see what I've done that matches it. A half circle means partly.</p></div>
+  <div class="tabs" role="tablist" aria-label="TRM teams">
+    <button class="tab" role="tab" id="t-legal" aria-controls="p-legal" data-d="legal"><span class="eyebrow">Senior AI Engineer</span><strong>Legal</strong></button>
+    <button class="tab" role="tab" id="t-marketing" aria-controls="p-marketing" data-d="marketing"><span class="eyebrow">AI &amp; Automation</span><strong>Marketing</strong></button>
+    <button class="tab" role="tab" id="t-product" aria-controls="p-product" data-d="product"><span class="eyebrow">Senior SWE, AI</span><strong>Product</strong></button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-legal" aria-labelledby="t-legal">
+    <div class="intro"><p>I built a tool that checks citations in legal filings, because lawyers were getting burned by answers nobody could trace. Your posting reads like the in-house version of that problem.</p>
+    <p class="meta">Role: Senior AI Engineer, Legal.<br><a href="https://jobs.ashbyhq.com/trm-labs/4bc7db79-7e58-4ece-86d8-062d2a790521">Read the posting</a></p></div>
+    <div class="row"><button><span class="mark">Yes</span><q>A tool that cannot show its sources or its error rate is not ready.</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>I agree, and I've had to live by it. Veritas checks the cases and quotations in a brief against source records and returns a record you can audit. Plain code checks that each case exists and that the quotation appears where the brief says it does. A model only weighs in on the deeper question of whether the case supports the point. A test brief with planted problems has to pass before I release anything.</p><p>When it can't find a case, it says the citation was not located in the reporter. It doesn't call the citation fake, because a lawyer will act on that sentence.</p></div></div>
+    <div class="row"><button><span class="mark some">Partly</span><q>Experience building for sensitive data, including access controls, audit logging, data minimization and retention</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>At Coder I shipped the access controls for Federal account data across 26 merged pull requests. For users who weren't cleared, the platform kept unproven Federal history out of the model's input. I tested every access tier, and the default was no.</p><p>I also built the OAuth server that controlled who could reach the platform over hosted MCP. I haven't owned a formal retention schedule or a full audit-logging program.</p></div></div>
+    <div class="row"><button><span class="mark">Yes</span><q>a record of shipping production code (backend services, APIs and integrations), not just workflows wired together</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>I authored 884 merged pull requests in Python and TypeScript at Coder between July 27 and October 9, 2026. Agents wrote much of that code, and a reviewer from a different model family had to clear each change. The integrations included Salesforce, a Slack bot and meeting transcripts.</p></div></div>
+    <div class="row"><button><span class="mark some">Partly</span><q>extracting contract terms, comparing clauses against a standard, generating redlines or checking citations</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>Checking citations is what Veritas does. I haven't built contract redlining. The approach I'd start from is the same one: find the clause, compare it to your playbook, and show the lawyer both.</p></div></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-marketing" aria-labelledby="t-marketing" hidden>
+    <div class="intro"><p>I'm sitting in a similar seat today. I'm a Senior GTM Engineer (AI) in marketing at Coder, and I build marketing-data tools.</p>
+    <p class="meta">Role: Software Engineer, Marketing AI &amp; Automation.<br><a href="https://jobs.ashbyhq.com/trm-labs/36bc605d-12d6-4cb7-a4a9-afd23644a701">Read the posting</a></p></div>
+    <div class="row"><button><span class="mark">Yes</span><q>Experience building agentic products for internal marketing or go-to-market teams</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>From July to October 2026 I built Coder's internal agent platform for the revenue organization. It turned CRM, support and call-transcript data into answers and workflows. In October I moved into marketing, where I build marketing-data tools.</p></div></div>
+    <div class="row"><button><span class="mark">Yes</span><q>Establish engineering standards that ensure agents produce accurate, trustworthy, and measurable outcomes in production.</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>I set up a review gate where a model from a different family than the builder had to clear every change, and mutation tests checked that our tests could fail. Across about 1,200 verdicts, reviewers logged more than 430 confirmed defects and 21 false flags. One of those catches would have broken production, and it only turned up in the fifth round of review.</p></div></div>
+    <div class="row"><button><span class="mark some">Partly</span><q>A track record of building software products from zero to one, translating ambiguous business problems into scalable technical solutions that real users depend on.</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>I designed and shipped FieldCommand on my own. It's a multi-tenant product for commercial contractors, about 187,000 lines of TypeScript on PostgreSQL, with billing, tenant isolation and four AI features behind per-tenant flags. I don't have user numbers to show you for it.</p></div></div>
+    <div class="row"><button><span class="mark some">Partly</span><q>Marketing domain fluency, including an understanding of funnel dynamics, attribution, lead scoring, segmentation, campaign execution, deliverability, and data privacy.</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>I've run marketing for my own businesses, built lead-capture pipelines, and I work with marketing data every day now. I haven't owned an attribution model or a deliverability program at a company your size, so I'd lean on your marketing ops team there.</p></div></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-product" aria-labelledby="t-product" hidden>
+    <div class="intro"><p>You want a rough idea to become a working prototype in hours. I like that pace, and I've built the review habits that keep it from turning into a mess.</p>
+    <p class="meta">Role: Senior Software Engineer, AI, Product.<br><a href="https://jobs.ashbyhq.com/trm-labs/d8498fe0-1f86-46e6-805a-626489ddd0cb">Read the posting</a></p></div>
+    <div class="row"><button><span class="mark">Yes</span><q>Daily use of AI-assisted coding tools such as Claude Code or Cursor.</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>Every day. In my busiest week at Coder the pipeline ran 602 agent launches and merged 193 pull requests, at about $38 of model cost for each one. I tracked that cost because fast and expensive isn't the goal.</p></div></div>
+    <div class="row"><button><span class="mark">Yes</span><q>Show us something you built.</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>Gladly. AndrewOS is the agent system I run my own work on. Agents hand each other scoped tasks, memory lives in version control so I can see every change, and no agent is allowed to review its own work. Veritas is live at <a href="https://veritaslaw.app">veritaslaw.app</a>. The triage box below is small, but you can poke at it right now.</p></div></div>
+    <div class="row"><button><span class="mark">Yes</span><q>Judgment about where AI adds value and where it does not.</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>My rule of thumb is that models are good at reading and bad at grading themselves. So I check what I can with plain code, and a person makes the call when it matters.</p></div></div>
+    <div class="row"><button><span class="mark some">Partly</span><q>Experience building solutions that non-technical teams adopted and kept using.</q><span class="plus" aria-hidden="true">+</span></button><div class="ans"><p>I've built for revenue teams, marketers, contractors and financial advisors, and I spent years explaining hard things to people who didn't want jargon. I don't have clean usage numbers I can show you, so I'm marking this one partly.</p></div></div>
+  </div>
+</div></section>
+
+<section class="triage" id="triage"><div class="w">
+  <h2>Hand me a request.</h2>
+  <div class="tgrid">
+    <div>
+      <label class="eyebrow" for="req">Type what a colleague might send</label>
+      <textarea id="req" maxlength="600"></textarea>
+      <div class="samples" id="samples"></div>
+      <p class="small">There's no model behind this box. It runs a short list of keyword rules in your browser, sends nothing anywhere, and it's easy to fool. I kept it that way on purpose: the point is that you can see every reason, and a request that matches no rule goes to a person.</p>
+    </div>
+    <div class="out" id="out" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="gaps" id="gaps"><div class="w">
+  <h2>What I'm missing.</h2>
+  <div class="gaplist">
+    <div><h3>Years with the title</h3><p>My first formal engineering title started in July 2026. Before that I spent about a year building my own products, after several years as a financial advisor. I don't have a CS degree.</p></div>
+    <div><h3>Your side of the house</h3><p>I haven't worked in blockchain intelligence or with law enforcement. I'd have a lot to learn about your customers, and I'd enjoy it.</p></div>
+    <div data-for="legal"><h3>An in-house legal team</h3><p>I've built for litigators' filings, not inside a legal department. I haven't used Ironclad or Zip, and I'd want your attorneys to teach me how privilege works day to day.</p></div>
+    <div data-for="marketing"><h3>Your marketing stack</h3><p>I've integrated Salesforce. I haven't shipped production work on HubSpot or Clay, and I've never owned a large data warehouse.</p></div>
+    <div data-for="product"><h3>Sitting with designers</h3><p>I've worked next to sales, marketing and compliance people. I haven't been embedded with a product design team before.</p></div>
+    <div><h3>Usage dashboards</h3><p>You measure success by weekly use. I believe in that, and I don't have adoption numbers from past tools that I can hand you.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="end"><div class="w">
+  <h2>I'd love to talk.</h2>
+  <p>You ask people to show you something they built. I've got a few, and I'm happy to walk you through what broke along the way. I'm in Pueblo, Colorado, I'm a U.S. citizen, and I work remotely now.</p>
+  <div class="acts"><a class="btn" href="https://portfolio.andrewzoll.com">See my portfolio</a><a class="btn o" href="https://www.linkedin.com/in/andrewzoll">Find me on LinkedIn</a></div>
+  <p class="foot">Made by Andrew Zoll. Not affiliated with, or endorsed by, TRM Labs.</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+/* rows */
+$$('.row').forEach(function(r,i){var b=r.querySelector('button'),a=r.querySelector('.ans');a.id='a'+i;b.setAttribute('aria-controls',a.id);
+  function set(o){b.setAttribute('aria-expanded',o);a.hidden=!o}
+  set(r===r.parentNode.querySelector('.row'));
+  b.addEventListener('click',function(){set(a.hidden)})});
+/* triage */
+var S={legal:['Can someone review this vendor NDA before Friday?','A customer in Germany wants their data deleted','Is it OK if we use this logo in the deck?','We just got a subpoena'],
+ marketing:['Pull last month\u2019s webinar leads into Salesforce','Draft a follow-up email to everyone who came to the booth','Which campaign brought in the most pipeline?','Can we publish this customer quote?'],
+ product:['Summarize what customers said about search last week','Make a clickable prototype of the new alert page','When does the new report ship?','Turn these call notes into tickets']};
+var R=[
+ {re:/\b(privileged?|harass\w*|complaints?|investigations?|salary|salaries|passwords?|wire|payments?)\b/i,who:'person',t:'A person handles this one.',why:'Sensitive people, money or legal material. An agent stays out of it.'},
+ {re:/\b(subpoena\w*|lawsuits?|litigation|court orders?|warrants?|(been|was|were|got) served|regulators?)\b/i,who:'person',t:'Straight to an attorney.',why:'Legal process. No draft, no summary, and a person is told right away.'},
+ {re:/\b(delet\w*|remov\w*|eras\w*|overwrit\w*|gdpr|privacy|personal data|data requests?)\b/i,who:'review',t:'An agent opens the case. A person approves it.',why:'Deletion or privacy request. The agent can log it and find the records, and a person signs off before anything is removed.'},
+ {re:/\bnda\b|contract|agreement|clause|redline|terms|msa|dpa/i,who:'review',t:'An agent does the first pass. A lawyer decides.',why:'Contract language. The agent compares it with the playbook and shows its sources.'},
+ {re:/logo|quote|publish|press|testimonial|trademark|announce/i,who:'review',t:'An agent checks for permission. A person says yes.',why:'Something would go public under someone else\u2019s name.'},
+ {re:/send|email|outreach|follow-?up|message everyone/i,who:'review',t:'An agent drafts it. A person hits send.',why:'It leaves the building, so a person reads it first.'},
+ {re:/\b(ship|ships|shipping|release date|deadline|when (does|will|is)|roadmap|commit)\b/i,who:'person',t:'Ask the owner.',why:'That\u2019s a promise about a date, and an agent shouldn\u2019t make one.'},
+ {re:/salesforce|crm|import|sync|leads|spreadsheet|\blist\b/i,who:'agent',t:'An agent can do this one.',why:'Moving records between systems. It keeps a log so you can undo it.'},
+ {re:/summar|\breports?\b|which|how many|pull|dashboard|pipeline|campaign/i,who:'agent',t:'An agent can answer, with sources.',why:'A question about data you already have. Every number links back to its row.'},
+ {re:/prototype|mock|tickets?|notes|clickable/i,who:'agent',t:'An agent can have a draft today.',why:'It\u2019s easy to throw away if it\u2019s wrong.'}];
+function route(v){var o=$('#out');o.textContent='';v=v.trim();
+ var add=function(p,tag,c,t){var e=document.createElement(tag);if(c)e.className=c;e.textContent=t;p.appendChild(e);return e};
+ if(!v){add(o,'span','eyebrow','Waiting');add(o,'h3','','Your request goes here.');return}
+ var hits=R.map(function(r){var m=v.match(r.re);return m&&{r:r,w:m[0]}}).filter(Boolean),rank={person:0,review:1,agent:2};
+ hits.sort(function(a,b){return rank[a.r.who]-rank[b.r.who]});
+ if(!hits.length){add(o,'span','eyebrow','No rule matched');add(o,'h3','','This goes to a person.');add(o,'p','','I don\u2019t recognize it, so I\u2019m not going to guess.');return}
+ var top=hits[0].r;add(o,'span','eyebrow',{person:'Person only',review:'Agent, then person',agent:'Agent'}[top.who]);add(o,'h3','',top.t);add(o,'p','',top.why);
+ var u=add(o,'ul','','');hits.forEach(function(h){var l=add(u,'li','','');add(l,'span','','\u201C'+h.w+'\u201D');add(l,'span','',h.r===top?'This word decided it.':'Also matched: '+h.r.t)});
+ if(hits.length>1)add(o,'p','small','When rules disagree, the more careful one wins.')}
+var wait;$('#req').addEventListener('input',function(){var v=this.value;clearTimeout(wait);wait=setTimeout(function(){route(v)},450)});
+/* desks */
+var D=['legal','marketing','product'],cur=0;
+function desk(d,push){cur=D.indexOf(d);
+ $$('.tab').forEach(function(t){var on=t.dataset.d===d;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#p-'+t.dataset.d).hidden=!on});
+ $$('[data-for]').forEach(function(g){g.classList.toggle('hid',g.dataset.for!==d)});
+ var s=$('#samples');s.textContent='';S[d].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){$('#req').value=x;route(x)};s.appendChild(b)});
+ var q=$('#req'),old=[].concat(S.legal,S.marketing,S.product);if(!q.value.trim()||old.indexOf(q.value)>-1)q.value=S[d][0];route(q.value);
+ if(push)history.replaceState(null,'','#'+d);shape()}
+$$('.tab').forEach(function(t){t.addEventListener('click',function(){desk(t.dataset.d,true)});
+ t.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();var n=D[(cur+k+3)%3];desk(n,true);$('#t-'+n).focus()})});
+/* rings: dots that regroup into one, two or three rings by desk */
+var c=$('#rings'),x=c.getContext('2d'),P=[],W,H,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(var i=0;i<1500;i++)P.push({a:Math.random()*6.283,j:(Math.random()+Math.random()+Math.random()-1.5)*.075,k:Math.random(),r:.3,s:.4+Math.random()*1.5,v:.00006+Math.random()*.00012});
+var until=0;function shape(){until=performance.now()+5000;var n=[[.2,.44,.68],[.3,.62],[.5]][cur];P.forEach(function(p){p.to=n[Math.floor(p.k*n.length)]+p.j*(4-n.length)*.7});if(still){P.forEach(function(p){p.r=p.to});draw(0)}}
+function size(){var d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw(still?0:clock||0)}
+function draw(t){x.clearRect(0,0,W,H);var m=W<860,R0=Math.min(W,H)*(m?.6:.62),cx=W*(m?.6:.5),cy=H*.5;x.fillStyle='#2bd9d9';
+ P.forEach(function(p){p.r+=(p.to-p.r)*.03;var a=p.a+t*p.v,px=cx+Math.cos(a)*p.r*R0,py=cy+Math.sin(a)*p.r*R0;x.globalAlpha=(m?.2:.3)+.35*p.k;x.beginPath();x.arc(px,py,p.s,0,6.283);x.fill()});}
+addEventListener('resize',size);
+var h=location.hash.slice(1);desk(D.indexOf(h)>-1?h:'legal');size();
+if(D.indexOf(h)>-1)$('#desks').scrollIntoView();
+if(!still){var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);var clock=0,last=0;(function f(t){t=t||0;if(vis&&t<until){clock+=Math.min(t-last,50);draw(clock)}last=t;requestAnimationFrame(f)})(0)}
+})();
+</script>
+</body>
+</html>
