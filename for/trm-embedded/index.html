@@ -231,7 +231,7 @@ function route(v){var o=$('#out');o.textContent='';v=v.trim();
  var top=hits[0].r;add(o,'span','eyebrow',{person:'Person only',review:'Agent, then person',agent:'Agent'}[top.who]);add(o,'h3','',top.t);add(o,'p','',top.why);
  var u=add(o,'ul','','');hits.forEach(function(h){var l=add(u,'li','','');add(l,'span','','\u201C'+h.w+'\u201D');add(l,'span','',h.r===top?'This word decided it.':'Also matched: '+h.r.t)});
  if(hits.length>1)add(o,'p','small','When rules disagree, the more careful one wins.')}
-var wait;$('#req').addEventListener('input',function(){var v=this.value;clearTimeout(wait);wait=setTimeout(function(){route(v)},450)});
+var wait;$('#req').addEventListener('input',function(){clearTimeout(wait);wait=setTimeout(function(){route($('#req').value)},450)});
 /* desks */
 var D=['legal','marketing','product'],cur=0;
 function desk(d,push){cur=D.indexOf(d);
@@ -245,14 +245,14 @@ $$('.tab').forEach(function(t){t.addEventListener('click',function(){desk(t.data
 /* rings: dots that regroup into one, two or three rings by desk */
 var c=$('#rings'),x=c.getContext('2d'),P=[],W,H,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(var i=0;i<1500;i++)P.push({a:Math.random()*6.283,j:(Math.random()+Math.random()+Math.random()-1.5)*.075,k:Math.random(),r:.3,s:.4+Math.random()*1.5,v:.00006+Math.random()*.00012});
-var until=0;function shape(){until=performance.now()+5000;var n=[[.2,.44,.68],[.3,.62],[.5]][cur];P.forEach(function(p){p.to=n[Math.floor(p.k*n.length)]+p.j*(4-n.length)*.7});if(still){P.forEach(function(p){p.r=p.to});draw(0)}}
+var until=0;function shape(){until=5000;var n=[[.2,.44,.68],[.3,.62],[.5]][cur];P.forEach(function(p){p.to=n[Math.floor(p.k*n.length)]+p.j*(4-n.length)*.7});if(still){P.forEach(function(p){p.r=p.to});draw(0)}}
 function size(){var d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw(still?0:clock||0)}
 function draw(t){x.clearRect(0,0,W,H);var m=W<860,R0=Math.min(W,H)*(m?.6:.62),cx=W*(m?.6:.5),cy=H*.5;x.fillStyle='#2bd9d9';
  P.forEach(function(p){p.r+=(p.to-p.r)*.03;var a=p.a+t*p.v,px=cx+Math.cos(a)*p.r*R0,py=cy+Math.sin(a)*p.r*R0;x.globalAlpha=(m?.2:.3)+.35*p.k;x.beginPath();x.arc(px,py,p.s,0,6.283);x.fill()});}
 addEventListener('resize',size);
 var h=location.hash.slice(1);desk(D.indexOf(h)>-1?h:'legal');size();
 if(D.indexOf(h)>-1)$('#desks').scrollIntoView();
-if(!still){var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);var clock=0,last=0;(function f(t){t=t||0;if(vis&&t<until){clock+=Math.min(t-last,50);draw(clock)}last=t;requestAnimationFrame(f)})(0)}
+if(!still){var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);var clock=0,last=0;(function f(t){t=t||0;if(vis&&until>0){var dt=Math.min(t-last,50);until-=dt;clock+=dt;draw(clock)}last=t;requestAnimationFrame(f)})(0)}
 })();
 </script>
 </body>
